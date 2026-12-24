@@ -909,6 +909,46 @@ void blendToonParams(const uniform int colorSpace,
                             params.mToonSpecularParams);
 }
 
+// BsdfBuilder lets the metallic lobe attenuate the lobes under it by its
+// weight, and transmission the diffuse lobes under it. Lerping the parameters
+// of two sub-materials whose shares differ applies the blend's attenuation on
+// top of each sub-material's own, so a 50% mix of a metal and a diffuse kept a
+// quarter of the diffuse, not half. Divide the blend's attenuation out, so
+// each sub-material's lobes keep their share. Sub-materials with the same
+// shares blend as before. The diffuse colours are only corrected when blended
+// in RGB.
+void blendLobeShares(const uniform int colorSpace,
+                     const varying float mask,
+                     const varying DwaBaseParameters &params0,
+                     const varying DwaBaseParameters &params1,
+                     varying DwaBaseParameters &params)
+{
+    if (isOne(params.mMetallic)) { return; }
+
+    const float under0 = 1.0f - params0.mSpecular * params0.mMetallic;
+    const float under1 = 1.0f - params1.mSpecular * params1.mMetallic;
+    const float under = 1.0f - params.mSpecular * params.mMetallic;
+    if (under < sEpsilon) { return; }
+
+    if (!isZero(params.mTransmission)) {
+        params.mTransmission = min(1.0f, lerp(params0.mTransmission * under0,
+                                              params1.mTransmission * under1,
+                                              mask) / under);
+    }
+
+    if (colorSpace != COLOR_BLEND_RGB) { return; }
+    const float diffuse0 = under0 * (1.0f - params0.mTransmission);
+    const float diffuse1 = under1 * (1.0f - params1.mTransmission);
+    const float diffuse = under * (1.0f - params.mTransmission);
+    if (diffuse < sEpsilon) { return; }
+    params.mAlbedo = lerp(params0.mAlbedo * diffuse0,
+                          params1.mAlbedo * diffuse1,
+                          mask) / diffuse;
+    params.mDiffuseTransmission = lerp(params0.mDiffuseTransmission * diffuse0,
+                                       params1.mDiffuseTransmission * diffuse1,
+                                       mask) / diffuse;
+}
+
 void blendDiffuseParams(const uniform int colorSpace,
                         const varying float mask,
                         const varying DwaBaseParameters &params0,
@@ -1609,6 +1649,7 @@ DWABASE_blendParameters(const uniform Material* uniform me,
     blendToonParams(colorSpace, mask, params0, params1, *params);
 
     blendDiffuseParams(colorSpace, mask, params0, params1, *params);
+    blendLobeShares(colorSpace, mask, params0, params1, *params);
 
     params->mEvalSubsurfaceNormalFn = evalSubsurfaceNormalFn;
 

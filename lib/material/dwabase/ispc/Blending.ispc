@@ -1580,6 +1580,15 @@ DWABASE_blendParameters(const uniform Material* uniform me,
                        glitterPtr, glitterUniformParams,
                        params0, params1, *params);
     blendCommonParams(colorSpace, mask, params0, params1, *params);
+    // Light sets can't be blended. Keep them when both sub-materials share
+    // them (eg. a layer of materials that all leave a lobe unlit); otherwise
+    // the blend is lit by every light, as before.
+    if (params0.mDiffuseLightSet == params1.mDiffuseLightSet) {
+        params->mDiffuseLightSet = params0.mDiffuseLightSet;
+    }
+    if (params0.mSpecularLightSet == params1.mSpecularLightSet) {
+        params->mSpecularLightSet = params0.mSpecularLightSet;
+    }
     blendFuzzParams(colorSpace, mask, params0, params1, *params);
     blendOuterSpecularParams(colorSpace, mask, params0, params1, *params);
     blendCommonSpecularParams(mask, params0, params1, *params);

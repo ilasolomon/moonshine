@@ -27,6 +27,7 @@ export uniform DwaBaseAttributeFuncs DwaBaseMaterial_collectAttributeFuncs()
 
     fns.mGetAttrShowSpecular                = (uniform intptr_t) (void*) getAttrShowSpecular;
     fns.mEvalAttrSpecular                   = (uniform intptr_t) (void*) evalAttrSpecular;
+    fns.mEvalAttrSpecularTint               = (uniform intptr_t) (void*) evalAttrSpecularTint;
     fns.mGetAttrSpecularModel               = (uniform intptr_t) (void*) getAttrSpecularModel;
     fns.mGetAttrRefractiveIndex             = (uniform intptr_t) (void*) getAttrRefractiveIndex;
     fns.mEvalAttrMetallic                   = (uniform intptr_t) (void*) evalAttrMetallic;

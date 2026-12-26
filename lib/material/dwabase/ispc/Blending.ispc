@@ -261,6 +261,10 @@ void blendCommonSpecularParams(const varying float mask,
     params.mSpecular = lerp(params0.mSpecular,
                             params1.mSpecular,
                             mask);
+    // The tint of the reflection both sides give together.
+    params.mSpecularTint = isZero(params.mSpecular) ? sWhite :
+        lerp(params0.mSpecularTint * params0.mSpecular, params1.mSpecularTint * params1.mSpecular, mask) /
+        params.mSpecular;
     if (!isZero(params.mSpecular)) {
         if (!isZero(params0.mSpecular) &&
             !isZero(params1.mSpecular)) {

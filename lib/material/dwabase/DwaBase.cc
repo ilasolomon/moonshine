@@ -1451,6 +1451,9 @@ resolveSpecularParams(const DwaBase* me,
     if (hints.mRequiresSpecularParams &&
         (castsCaustics || !state.isCausticPath())) {
         params.mSpecular = saturate(evalFloat(me, keys.mSpecular, tls, state));
+        asCpp(params.mSpecularTint) = keys.mSpecularTint.isValid() ?
+            clamp(evalColor(me, keys.mSpecularTint, tls, state)) :
+            scene_rdl2::math::sWhite;
         params.mRoughness = saturate(evalFloat(me, keys.mRoughness, tls, state));
 
         if (hints.mRequiresAnisotropyParams) {

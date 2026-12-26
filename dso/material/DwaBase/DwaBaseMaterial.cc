@@ -38,6 +38,7 @@ collectAttributeKeys()
 
     keys.mShowSpecular                  = attrShowSpecular;
     keys.mSpecular                      = attrSpecular;
+    keys.mSpecularTint                  = attrSpecularTint;
     keys.mSpecularModel                 = attrSpecularModel;
     keys.mRefractiveIndex               = attrRefractiveIndex;
     keys.mMetallic                      = attrMetallic;

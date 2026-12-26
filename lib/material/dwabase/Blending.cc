@@ -280,6 +280,10 @@ void blendCommonSpecularParams(const float mask,
                                ispc::DwaBaseParameters &params)
 {
     params.mSpecular = lerp(params0.mSpecular, params1.mSpecular, mask);
+    // The tint of the reflection both sides give together.
+    asCpp(params.mSpecularTint) = isZero(params.mSpecular) ? scene_rdl2::math::sWhite :
+        lerp(asCpp(params0.mSpecularTint) * params0.mSpecular, asCpp(params1.mSpecularTint) * params1.mSpecular, mask) /
+        params.mSpecular;
     if (!isZero(params.mSpecular)) {
         if (!isZero(params0.mSpecular) &&
             !isZero(params1.mSpecular)) {

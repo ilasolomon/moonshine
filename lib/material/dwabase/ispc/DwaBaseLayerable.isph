@@ -261,6 +261,7 @@ struct DwaBaseParameters
 
     // specular params
     float mSpecular;
+    Color mSpecularTint; // the dielectric reflection's tint
     float mRefractiveIndex;
     float mRoughness;
     float mAnisotropy;

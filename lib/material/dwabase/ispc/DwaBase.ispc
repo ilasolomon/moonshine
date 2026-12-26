@@ -764,6 +764,7 @@ resolveSpecularParams(const uniform DwaBase * uniform dwaBase,
     if (dwaBase->mHints.mRequiresSpecularParams &&
         (castsCaustics || !isCausticPath(state))) {
         params->mSpecular = saturate(EVALFLOATATTR(dwaBase->mAttrFuncs.mEvalAttrSpecular, me, tls, state, 0.0));
+        params->mSpecularTint = clamp(EVALCOLORATTR(dwaBase->mAttrFuncs.mEvalAttrSpecularTint, me, tls, state, sWhite), 0.0f, 1.0f);
         params->mRoughness = saturate(EVALFLOATATTR(dwaBase->mAttrFuncs.mEvalAttrRoughness, me, tls, state, 0.0));
 
         if (dwaBase->mHints.mRequiresAnisotropyParams) {

@@ -64,6 +64,15 @@
             "type": "SceneObject*",
             "interface": "INTERFACE_LIGHTSET",
             "group": "Transmission"
+        },
+        "attrSpecularTint" : {
+            "name": "specular_tint",
+            "label": "specular tint",
+            "comment": "tints the dielectric specular reflection only (not the transmission, nor metals, which have metallic_color); white leaves it untinted",
+            "type": "Rgb",
+            "default": "Rgb(1.0f, 1.0f, 1.0f)",
+            "flags": "FLAGS_BINDABLE",
+            "group": "Specular"
         }
     },
     "groups": {

@@ -1160,6 +1160,7 @@ public:
 
         // specular params
         params.mSpecular = 0.0f;
+        scene_rdl2::math::asCpp(params.mSpecularTint) = scene_rdl2::math::sWhite;
         params.mRefractiveIndex = 1.5f;
         params.mRoughness = 0.0f;
         params.mAnisotropy = 0.0f;

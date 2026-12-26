@@ -1033,6 +1033,7 @@ DWABASE_createLobes(const uniform Material * uniform me,
                             dielectricWeight,
                             transmissionWeight,
                             primaryIridescence);
+            dielectricBSDF.mReflectionTint = params->mSpecularTint;
 
             BsdfBuilder_addMirrorBSDF(bsdfBuilder,
                                       dielectricBSDF,
@@ -1059,6 +1060,7 @@ DWABASE_createLobes(const uniform Material * uniform me,
                         dielectricWeight,
                         transmissionWeight,
                         primaryIridescence);
+                dielectricBSDF.mReflectionTint = params->mSpecularTint;
 
 
                 BsdfBuilder_addMicrofacetIsotropicBSDF(
@@ -1095,6 +1097,7 @@ DWABASE_createLobes(const uniform Material * uniform me,
                         dielectricWeight,
                         transmissionWeight,
                         primaryIridescence);
+                dielectricBSDF.mReflectionTint = params->mSpecularTint;
 
                 BsdfBuilder_addMicrofacetAnisotropicBSDF(
                         bsdfBuilder,
@@ -1447,6 +1450,7 @@ DWABASELAYERABLE_initParameters(varying DwaBaseParameters * uniform params)
 
     // specular params
     params->mSpecular = 0.0f;
+    params->mSpecularTint = sWhite;
     params->mRefractiveIndex = 1.5f;
     params->mRoughness = 0.0f;
     params->mAnisotropy = 0.0f;

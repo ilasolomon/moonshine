@@ -460,7 +460,7 @@ DwaBaseLayerable::createLobes(const DwaBaseLayerable * const dwaBaseLayerable,
         }
 
         if (roughnessClamped < scene_rdl2::math::sEpsilon) {
-            const moonray::shading::MirrorBSDF dielectricBSDF(
+            moonray::shading::MirrorBSDF dielectricBSDF(
                     N,
                     reflIor,
                     scene_rdl2::math::asCpp(params.mTransmissionColor),
@@ -469,6 +469,9 @@ DwaBaseLayerable::createLobes(const DwaBaseLayerable * const dwaBaseLayerable,
                     dielectricWeight,
                     transmissionWeight,
                     primaryIridescence);
+
+            dielectricBSDF.setReflectionTint(scene_rdl2::math::asCpp(params.mSpecularTint));
+
 
             builder.addMirrorBSDF(dielectricBSDF,
                                   1.f,
@@ -479,7 +482,7 @@ DwaBaseLayerable::createLobes(const DwaBaseLayerable * const dwaBaseLayerable,
                                   transmissionLightSet);
         } else {
             if (scene_rdl2::math::isZero(params.mAnisotropy)) {
-                const moonray::shading::MicrofacetIsotropicBSDF dielectricBSDF(
+                moonray::shading::MicrofacetIsotropicBSDF dielectricBSDF(
                         N,
                         reflIor,
                         roughnessClamped,
@@ -493,6 +496,9 @@ DwaBaseLayerable::createLobes(const DwaBaseLayerable * const dwaBaseLayerable,
                         dielectricWeight,
                         transmissionWeight,
                         primaryIridescence);
+
+                dielectricBSDF.setReflectionTint(scene_rdl2::math::asCpp(params.mSpecularTint));
+
 
                 builder.addMicrofacetIsotropicBSDF(dielectricBSDF,
                                                    1.f,
@@ -510,7 +516,7 @@ DwaBaseLayerable::createLobes(const DwaBaseLayerable * const dwaBaseLayerable,
                     transRgh = computeAnisoRoughness(transmissionRoughness, minRoughness, params.mAnisotropy);
                 }
 
-                const moonray::shading::MicrofacetAnisotropicBSDF dielectricBSDF(
+                moonray::shading::MicrofacetAnisotropicBSDF dielectricBSDF(
                         N,
                         reflIor,
                         rgh.x, rgh.y,
@@ -525,6 +531,9 @@ DwaBaseLayerable::createLobes(const DwaBaseLayerable * const dwaBaseLayerable,
                         dielectricWeight,
                         transmissionWeight,
                         primaryIridescence);
+
+                dielectricBSDF.setReflectionTint(scene_rdl2::math::asCpp(params.mSpecularTint));
+
 
                 builder.addMicrofacetAnisotropicBSDF(dielectricBSDF,
                                                      1.f,

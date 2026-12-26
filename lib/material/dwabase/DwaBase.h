@@ -269,6 +269,8 @@ struct DwaBaseAttributeKeys
     scene_rdl2::rdl2::AttributeKey<scene_rdl2::rdl2::Float>   mOuterSpecularNormalDial;
     scene_rdl2::rdl2::AttributeKey<scene_rdl2::rdl2::Bool>    mShowSpecular;
     scene_rdl2::rdl2::AttributeKey<scene_rdl2::rdl2::Float>   mSpecular;
+    // Optional : materials without it get an untinted reflection.
+    scene_rdl2::rdl2::AttributeKey<scene_rdl2::rdl2::Rgb>     mSpecularTint;
     scene_rdl2::rdl2::AttributeKey<scene_rdl2::rdl2::Int>     mSpecularModel;
     scene_rdl2::rdl2::AttributeKey<scene_rdl2::rdl2::Float>   mRefractiveIndex;
     scene_rdl2::rdl2::AttributeKey<scene_rdl2::rdl2::Float>   mMetallic;

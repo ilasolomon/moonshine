@@ -274,6 +274,7 @@ struct DwaBaseAttributeFuncs
     uniform intptr_t mGetAttrShowTransmission;
     uniform intptr_t mEvalAttrTransmission;
     uniform intptr_t mEvalAttrTransmissionColor;
+    uniform intptr_t mEvalAttrSpecularTint;
     uniform intptr_t mGetAttrUseIndependentTransmissionRefractiveIndex;
     uniform intptr_t mGetAttrIndependentTransmissionRefractiveIndex;
     uniform intptr_t mGetAttrUseIndependentTransmissionRoughness;
@@ -588,6 +589,7 @@ DWABASE_initDwaBaseAttributeFuncs(uniform DwaBaseAttributeFuncs &fns)
     fns.mGetAttrShowTransmission                = 0;
     fns.mEvalAttrTransmission                   = 0;
     fns.mEvalAttrTransmissionColor              = 0;
+    fns.mEvalAttrSpecularTint                   = 0;
     fns.mGetAttrUseIndependentTransmissionRefractiveIndex  = 0;
     fns.mGetAttrIndependentTransmissionRefractiveIndex     = 0;
     fns.mGetAttrUseIndependentTransmissionRoughness  = 0;

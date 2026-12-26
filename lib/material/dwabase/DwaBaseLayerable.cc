@@ -109,6 +109,9 @@ DwaBaseLayerable::createLobes(const DwaBaseLayerable * const dwaBaseLayerable,
 
     const scene_rdl2::rdl2::LightSet* diffuseLightSet = reinterpret_cast<const scene_rdl2::rdl2::LightSet*>(params.mDiffuseLightSet);
     const scene_rdl2::rdl2::LightSet* specularLightSet = reinterpret_cast<const scene_rdl2::rdl2::LightSet*>(params.mSpecularLightSet);
+    // The specular transmission lobes have a light set of their own if set.
+    const scene_rdl2::rdl2::LightSet* transmissionLightSet = params.mTransmissionLightSet ?
+        reinterpret_cast<const scene_rdl2::rdl2::LightSet*>(params.mTransmissionLightSet) : specularLightSet;
 
     // Apply roughness clamping
     // FIXME: We should handle roughness clamping automatically
@@ -423,7 +426,7 @@ DwaBaseLayerable::createLobes(const DwaBaseLayerable * const dwaBaseLayerable,
                                           params.mTransmission,
                                           ispc::BSDFBUILDER_PHYSICAL,
                                           labels.mSpecularTransmission,
-                                          specularLightSet);
+                                          transmissionLightSet);
                 } else {
                     const moonray::shading::MicrofacetIsotropicBTDF dielectricBTDF(
                             N,
@@ -437,7 +440,7 @@ DwaBaseLayerable::createLobes(const DwaBaseLayerable * const dwaBaseLayerable,
                                           params.mTransmission,
                                           ispc::BSDFBUILDER_PHYSICAL,
                                           labels.mSpecularTransmission,
-                                          specularLightSet);
+                                          transmissionLightSet);
                 }
             }
         }
@@ -472,7 +475,8 @@ DwaBaseLayerable::createLobes(const DwaBaseLayerable * const dwaBaseLayerable,
                                   ispc::BSDFBUILDER_PHYSICAL,
                                   labels.mSpecular,
                                   labels.mSpecularTransmission,
-                                  specularLightSet);
+                                  specularLightSet,
+                                  transmissionLightSet);
         } else {
             if (scene_rdl2::math::isZero(params.mAnisotropy)) {
                 const moonray::shading::MicrofacetIsotropicBSDF dielectricBSDF(
@@ -495,7 +499,8 @@ DwaBaseLayerable::createLobes(const DwaBaseLayerable * const dwaBaseLayerable,
                                                    ispc::BSDFBUILDER_PHYSICAL,
                                                    labels.mSpecular,
                                                    labels.mSpecularTransmission,
-                                                   specularLightSet);
+                                                   specularLightSet,
+                                                   transmissionLightSet);
             } else {
                 const scene_rdl2::math::Vec2f rgh =
                     computeAnisoRoughness(roughness, minRoughness, params.mAnisotropy);
@@ -526,7 +531,8 @@ DwaBaseLayerable::createLobes(const DwaBaseLayerable * const dwaBaseLayerable,
                                                      ispc::BSDFBUILDER_PHYSICAL,
                                                      labels.mSpecular,
                                                      labels.mSpecularTransmission,
-                                                     specularLightSet);
+                                                     specularLightSet,
+                                                     transmissionLightSet);
             }
         }
 

@@ -954,6 +954,10 @@ DWABASE_createLobes(const uniform Material * uniform me,
         // Ideally, we tag the ray with a wavelength it carries or whether it has been split already.
         const varying float abbeNumber = (!isDirect(state)) ? 0.0f : params->mDispersionAbbeNumber;
 
+        // The specular transmission lobes have a light set of their own if set.
+        const uniform LightSet * uniform transmissionLightSet = params->mTransmissionLightSet ?
+            params->mTransmissionLightSet : params->mSpecularLightSet;
+
         BsdfBuilder_startAdjacentComponents(bsdfBuilder);
 
         // Toon Specular
@@ -981,7 +985,7 @@ DWABASE_createLobes(const uniform Material * uniform me,
                                               params->mTransmission,
                                               BSDFBUILDER_PHYSICAL,
                                               labels->mSpecularTransmission,
-                                              params->mSpecularLightSet);
+                                              transmissionLightSet);
                 } else {
                     MicrofacetIsotropicBTDF dielectricBTDF;
                     MicrofacetIsotropicBTDF_init(dielectricBTDF,
@@ -998,7 +1002,7 @@ DWABASE_createLobes(const uniform Material * uniform me,
                                                            params->mTransmission,
                                                            BSDFBUILDER_PHYSICAL,
                                                            labels->mSpecularTransmission,
-                                                           params->mSpecularLightSet);
+                                                           transmissionLightSet);
                 }
             }
         }
@@ -1036,7 +1040,8 @@ DWABASE_createLobes(const uniform Material * uniform me,
                                       BSDFBUILDER_PHYSICAL,
                                       labels->mSpecular,
                                       labels->mSpecularTransmission,
-                                      params->mSpecularLightSet);
+                                      params->mSpecularLightSet,
+                                      transmissionLightSet);
         } else {
             if (isZero(params->mAnisotropy)) {
                 MicrofacetIsotropicBSDF dielectricBSDF;
@@ -1063,7 +1068,8 @@ DWABASE_createLobes(const uniform Material * uniform me,
                         BSDFBUILDER_PHYSICAL,
                         labels->mSpecular,
                         labels->mSpecularTransmission,
-                        params->mSpecularLightSet);
+                        params->mSpecularLightSet,
+                        transmissionLightSet);
             } else {
                 const Vec2f rgh =
                     computeAnisoRoughness(roughness, minRoughness, params->mAnisotropy);
@@ -1097,7 +1103,8 @@ DWABASE_createLobes(const uniform Material * uniform me,
                         BSDFBUILDER_PHYSICAL,
                         labels->mSpecular,
                         labels->mSpecularTransmission,
-                        params->mSpecularLightSet);
+                        params->mSpecularLightSet,
+                        transmissionLightSet);
             }
         }
 
@@ -1497,6 +1504,7 @@ DWABASELAYERABLE_initParameters(varying DwaBaseParameters * uniform params)
 
     params->mDiffuseLightSet = NULL;
     params->mSpecularLightSet = NULL;
+    params->mTransmissionLightSet = NULL;
 
     DWABASELAYERABLE_initAccentParameters(&params->mAccentParams);
 }

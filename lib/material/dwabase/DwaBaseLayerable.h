@@ -1213,6 +1213,7 @@ public:
 
         params.mDiffuseLightSet = nullptr;
         params.mSpecularLightSet = nullptr;
+        params.mTransmissionLightSet = nullptr;
 
         initAccentParameters(params.mAccentParams);
     }

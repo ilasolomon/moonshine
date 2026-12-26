@@ -1036,6 +1036,7 @@ DWABASE_resolveParameters(DWABASELAYERABLE_RESOLVE_PARAMS_FUNC_ARGS)
 
     params->mDiffuseLightSet = dwaBase->mDiffuseLightSet;
     params->mSpecularLightSet = dwaBase->mSpecularLightSet;
+    params->mTransmissionLightSet = dwaBase->mTransmissionLightSet;
 
     // ---------------
     // for debug_pixel

@@ -1808,6 +1808,9 @@ bool blendParameters(TLState *tls,
     if (params0.mSpecularLightSet == params1.mSpecularLightSet) {
         params.mSpecularLightSet = params0.mSpecularLightSet;
     }
+    if (params0.mTransmissionLightSet == params1.mTransmissionLightSet) {
+        params.mTransmissionLightSet = params0.mTransmissionLightSet;
+    }
     blendFuzzParams(colorSpace, mask, params0, params1, params);
     blendOuterSpecularParams(colorSpace, mask, params0, params1, params);
     blendCommonSpecularParams(mask, params0, params1, params);

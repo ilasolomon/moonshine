@@ -56,6 +56,14 @@
             "type": "SceneObject*",
             "interface": "INTERFACE_LIGHTSET",
             "group": "Specular"
+        },
+        "attrTransmissionLightSet" : {
+            "name": "transmission_lightset",
+            "label": "transmission lightset",
+            "comment": "lightset to use for specular transmission lobes; the specular lightset if not set",
+            "type": "SceneObject*",
+            "interface": "INTERFACE_LIGHTSET",
+            "group": "Transmission"
         }
     },
     "groups": {

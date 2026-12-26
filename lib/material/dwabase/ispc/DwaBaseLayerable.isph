@@ -330,6 +330,8 @@ struct DwaBaseParameters
 
     const uniform LightSet * uniform mDiffuseLightSet;
     const uniform LightSet * uniform mSpecularLightSet;
+    // For the specular transmission lobes; the specular light set if null.
+    const uniform LightSet * uniform mTransmissionLightSet;
 };
 
 struct DwaBaseUniformParameters

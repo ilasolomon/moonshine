@@ -451,6 +451,8 @@ struct DwaBase
 
     const uniform LightSet * uniform mDiffuseLightSet;
     const uniform LightSet * uniform mSpecularLightSet;
+    // For the specular transmission lobes; the specular light set if null.
+    const uniform LightSet * uniform mTransmissionLightSet;
 };
 
 #define INIT_TOON_SPEC_ATTR_FUNCS(name)                         \

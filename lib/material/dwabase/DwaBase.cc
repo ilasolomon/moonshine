@@ -863,6 +863,7 @@ DwaBase::update()
 
     mIspc.mDiffuseLightSet = nullptr;
     mIspc.mSpecularLightSet = nullptr;
+    mIspc.mTransmissionLightSet = nullptr;
 }
 
 void
@@ -1722,6 +1723,7 @@ DwaBase::resolveParameters(moonray::shading::TLState *tls,
 
     params.mDiffuseLightSet = mIspc.mDiffuseLightSet;
     params.mSpecularLightSet = mIspc.mSpecularLightSet;
+    params.mTransmissionLightSet = mIspc.mTransmissionLightSet;
 
     resolveAccentParams(this, tls, state, castsCaustics, mIspc, mIspc.mHints, mAttrKeys, params);
 

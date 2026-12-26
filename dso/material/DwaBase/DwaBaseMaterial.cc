@@ -143,6 +143,9 @@ DwaBaseMaterial::update()
     if (get(attrSpecularLightSet)) {
         dwabase->mSpecularLightSet = get(attrSpecularLightSet)->asA<scene_rdl2::rdl2::LightSet>();
     }
+    if (get(attrTransmissionLightSet)) {
+        dwabase->mTransmissionLightSet = get(attrTransmissionLightSet)->asA<scene_rdl2::rdl2::LightSet>();
+    }
 }
 
 void

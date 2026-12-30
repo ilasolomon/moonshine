@@ -14,7 +14,7 @@ sampleNormal(const uniform NormalMap* uniform map,
              const varying State& state)
 {
     varying Vec3f sample;
-    const uniform UsdPrimvarReader * uniform me = MAP_GET_ISPC_PTR(UsdPrimvarReader, map);
+    const uniform UsdPrimvarReader * uniform me = NORMALMAP_GET_ISPC_PTR(UsdPrimvarReader, map);
 
     const uniform int attributeMapType = me->mAttributeMapType;
     if (attributeMapType == PRIMVAR_MAP_TYPE_N) {
